@@ -23,3 +23,11 @@ the two sines differ for 15.1% of 1,048,576 angles
   same card, single against double             NVIDIA GeForce RTX 5060 Ti d     33.1 s  forward 0.5083  backward 0.4917  neither 0.0000  5cc94900ef46
   -> turned the other way: 225410 of 1048576 (21.50%)
 
+1048576 runs, weather amplitude 0.45, fresh water up to 1.2
+  as written            NVIDIA GeForce RTX 5060 Ti       7.0 s  collapsed 373633 (35.63%)  642a7f083649
+  as written            AMD Radeon Graphics (radeons    10.3 s  collapsed 373145 (35.59%)  723c26fabb7d
+  -> collapsed on one card only: 480460 (45.82%); where both did, the dates are 525 years apart at the median
+
+  no merged operations  NVIDIA GeForce RTX 5060 Ti      10.3 s  collapsed 373145 (35.59%)  723c26fabb7d
+  no merged operations  AMD Radeon Graphics (radeons    10.2 s  collapsed 373145 (35.59%)  723c26fabb7d
+  -> collapsed on one card only: 0 (0.00%); where both did, the dates are 0 years apart at the median

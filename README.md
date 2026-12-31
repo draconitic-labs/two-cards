@@ -26,11 +26,24 @@ OpenCL lets each maker write its own `sin`, as long as the error stays small. Bo
 
 `basins.cl` with `-DOWN` turns merging off and builds the sine from additions, multiplications and explicit `fma`. The standard says exactly how each of those rounds, so cards that follow it agree. On the AMD card this version was also the faster one, 1.0 s against 3.3 s.
 
-## What it doesn't show
+## A second test: an ocean that can collapse
+
+Climate researchers use a one-line model of the Atlantic's overturning current that has a strong state and a collapsed one ([Cessi 1994](https://doi.org/10.1175/1520-0485(1994)024%3C1911:ASBMOS%3E2.0.CO;2)). [`ocean.cl`](ocean.cl) raises the fresh water going into it, stops short of the point where the strong state disappears, and lets "weather" from Lorenz's three equations push it around. There's no sine here, only additions and multiplications.
+
+| 1,048,576 runs, same starts on both cards | NVIDIA | AMD |
+| --- | ---: | ---: |
+| Collapsed | 373,633 (35.63%) | 373,145 (35.59%) |
+| Collapsed on this card and not on the other | 240,474 | 239,986 |
+
+So 46% of the runs changed their outcome with the card, and the odds of a collapse stayed the same. Two sets of runs with nothing in common would disagree just as often. With merging turned off, all 1,048,576 runs matched bit for bit.
+
+In a model like this, one run that collapses tells you it can happen. When, or how likely it is, takes many runs. The weather here is much stronger and slower than the real thing, so the percentages say nothing about the Atlantic.
+
+## What the pendulum test doesn't show
 
 The version that agrees isn't more accurate. Its single-precision answers are still off from double precision for about a fifth of the starts, so a dot in the speckled part of a map like this means little by itself. What you gain is that somebody with another maker's card can repeat your run and compare it exactly. If their bits differ, something is wrong.
 
-This is one equation on two cards. In 2024 [Zahid, Laguna and Le](https://arxiv.org/abs/2410.09172) ran more than 600,000 short generated programs on NVIDIA and AMD cards and found the makers' math functions among the causes of differences. John Hubbard, writing about a pendulum of this kind, warned readers of [his paper](https://pi.math.cornell.edu/~hubbard/pendulum.pdf) that "exactly which equilibrium each initial condition leads to" in his figure "might well be wrong".
+These are two small models on two cards. In 2024 [Zahid, Laguna and Le](https://arxiv.org/abs/2410.09172) ran more than 600,000 short generated programs on NVIDIA and AMD cards and found the makers' math functions among the causes of differences. John Hubbard, writing about a pendulum of this kind, warned readers of [his paper](https://pi.math.cornell.edu/~hubbard/pendulum.pdf) that "exactly which equilibrium each initial condition leads to" in his figure "might well be wrong".
 
 ## Run it
 
@@ -39,8 +52,9 @@ You need Python 3 with NumPy, and an OpenCL driver for each card.
 ```sh
 python3 basins.py 1024 200          # grid size, cycles of the push
 python3 basins.py 900 200 map.png   # also draws the map, with Pillow installed
+python3 ocean.py 1048576 0.45 1.2   # runs, strength of the weather, how far the fresh water rises
 ```
 
-It compares the first two graphics cards it finds and skips Intel ones. The last row needs double precision on the first card. Our full output is in [`results.txt`](results.txt), from December 31, 2026: a GeForce RTX 5060 Ti with NVIDIA's driver 620.85.02 and a Radeon (Navi 12) with Mesa 26.3.3. The code after each line there is the start of a SHA-256 hash of all the final angles and speeds.
+They compare the first two graphics cards they find and skip Intel ones. The last row of the pendulum table needs double precision on the first card. Our full output is in [`results.txt`](results.txt), from December 31, 2026: a GeForce RTX 5060 Ti with NVIDIA's driver 620.85.02 and a Radeon (Navi 12) with Mesa 26.3.3. The code after each line there is the start of a SHA-256 hash of all the final states.
 
-If you have two other cards, please [open an issue](https://github.com/draconitic-labs/two-cards/issues) with what you get. A pair that disagrees with `-DOWN` would be the interesting one.
+If you have two other cards, please [open an issue](https://github.com/draconitic-labs/two-cards/issues) with what you get. A pair that disagrees with merging off and the sine written out would be the interesting one.
