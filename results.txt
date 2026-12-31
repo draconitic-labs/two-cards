@@ -1,0 +1,25 @@
+sine on NVIDIA GeForce RTX 5060 Ti               worst error 1.45 units in the last place, 620.85.02
+sine on AMD Radeon Graphics (radeonsi, navi12, A worst error 1.43 units in the last place, 26.3.3
+the two sines differ for 15.1% of 1,048,576 angles
+
+1048576 starts, 200 periods of the drive, 200 steps each, single precision
+  as written                                   NVIDIA GeForce RTX 5060 Ti        0.8 s  forward 0.5075  backward 0.4925  neither 0.0000  7e487fae7ec9
+  as written                                   AMD Radeon Graphics (radeonsi,    3.3 s  forward 0.5079  backward 0.4921  neither 0.0000  e6cb515990ed
+  -> turned the other way: 211818 of 1048576 (20.20%)
+
+  no merged operations, maker's sine           NVIDIA GeForce RTX 5060 Ti        0.8 s  forward 0.5083  backward 0.4917  neither 0.0000  f7ee5ec9ec56
+  no merged operations, maker's sine           AMD Radeon Graphics (radeonsi,    3.3 s  forward 0.5079  backward 0.4921  neither 0.0000  e6cb515990ed
+  -> turned the other way: 162918 of 1048576 (15.54%)
+
+  no merged operations, sine written out       NVIDIA GeForce RTX 5060 Ti        0.7 s  forward 0.5085  backward 0.4915  neither 0.0000  a9ee36d32a1e
+  no merged operations, sine written out       AMD Radeon Graphics (radeonsi,    1.0 s  forward 0.5085  backward 0.4915  neither 0.0000  a9ee36d32a1e
+  -> turned the other way: 0 of 1048576 (0.00%)
+
+  same card, start moved by one last digit     NVIDIA GeForce RTX 5060 Ti        0.7 s  forward 0.5085  backward 0.4915  neither 0.0000  a9ee36d32a1e
+  same card, start moved by one last digit     NVIDIA GeForce RTX 5060 Ti        0.6 s  forward 0.5083  backward 0.4917  neither 0.0000  d8bde90bb2b3
+  -> turned the other way: 86152 of 1048576 (8.22%)
+
+  same card, single against double             NVIDIA GeForce RTX 5060 Ti        0.7 s  forward 0.5085  backward 0.4915  neither 0.0000  a9ee36d32a1e
+  same card, single against double             NVIDIA GeForce RTX 5060 Ti d     33.1 s  forward 0.5083  backward 0.4917  neither 0.0000  5cc94900ef46
+  -> turned the other way: 225410 of 1048576 (21.50%)
+
